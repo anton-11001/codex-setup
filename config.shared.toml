@@ -1,0 +1,3 @@
+# Conservative defaults installed only when the corresponding key is absent.
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"

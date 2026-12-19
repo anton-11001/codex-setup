@@ -1,0 +1,23 @@
+{
+  "name": "codex-setup",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Personal, version-controlled Codex configuration",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup:install": "node scripts/codex-setup.mjs install",
+    "setup:update": "node scripts/codex-setup.mjs update",
+    "setup:uninstall": "node scripts/codex-setup.mjs uninstall",
+    "setup:doctor": "node scripts/codex-setup.mjs doctor",
+    "setup:init-workflow": "node scripts/codex-setup.mjs init-workflow",
+    "test": "node --test",
+    "validate": "node scripts/codex-setup.mjs doctor --source-only"
+  },
+  "dependencies": {
+    "@iarna/toml": "2.2.5"
+  }
+}

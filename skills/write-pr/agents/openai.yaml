@@ -1,0 +1,3 @@
+interface:
+  display_name: "Write PR"
+  short_description: "Write evidence-rich pull request descriptions"

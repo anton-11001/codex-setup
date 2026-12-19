@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "name": "mattpocock/skills",
+      "repository": "https://github.com/mattpocock/skills",
+      "revision": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "license": "MIT",
+      "license_file": "third_party/licenses/mattpocock-skills-MIT.txt",
+      "usage": "Adapted engineering workflow mechanisms for the ten-skill pack"
+    },
+    {
+      "name": "sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
+      "revision": "8d8669e867541f05c3f4de63ccd7d3a15f497452",
+      "license": "MIT",
+      "license_file": "third_party/licenses/agentic-awesome-skills-MIT.txt",
+      "usage": "Adapted validation, provenance, limitations, and safety conventions"
+    },
+    {
+      "name": "VoltAgent/awesome-codex-subagents",
+      "repository": "https://github.com/VoltAgent/awesome-codex-subagents",
+      "revision": "5594ced824f284093e1f5ee0557d81d9ae2b861b",
+      "license": "MIT",
+      "license_file": "third_party/licenses/awesome-codex-subagents-MIT.txt",
+      "usage": "Adapted bounded specialist roles and explicit output contracts"
+    }
+  ]
+}
