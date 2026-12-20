@@ -49,6 +49,20 @@ Installed global assets map to native Codex locations:
 
 Skills define repeatable workflows. The global `architect`, `debugger`, and `reviewer` agents provide isolated specialist context when delegation is useful. Ordinary implementation and exploration can use Codex's built-in agents.
 
+## Adaptive global workflow
+
+Global guidance routes substantial, ambiguous, or risky implementation through:
+
+```text
+DISCOVERY -> SPECIFICATION_AND_PLAN -> AWAITING_APPROVAL -> IMPLEMENTING -> VERIFYING -> REVIEWING -> COMPLETE
+```
+
+Discovery discusses the idea, inspects the repository, asks targeted questions, and challenges consequential assumptions. Codex then presents a versioned specification and implementation plan and waits for explicit approval of that exact baseline before editing. Material deviations return to planning. Implementation uses the installed engineering skills where applicable, verification checks the acceptance criteria, and review covers both specification fidelity and engineering quality.
+
+Straightforward edits may bypass the specification and approval ceremony when the request itself is explicit and the work is unambiguous, small, local, readily reversible, and free of material product, security, schema, dependency, compatibility, migration, or public-interface decisions. Verification and review remain proportional requirements.
+
+`AGENTS.md` owns only request routing, lifecycle gates, and authorization boundaries. The installed skills own the detailed practices for specifications, task slicing, implementation, testing, diagnosis, design, and review. This pack installs its pinned, adapted skill set directly into `$HOME/.agents/skills`; do not also install the upstream plugin for the same agent, because that would register overlapping skills.
+
 ## Requirements
 
 - Node.js 20 or newer
@@ -114,7 +128,7 @@ Exit code `0` means success, `1` means invalid input or configuration, and `2` m
 
 ## Optional strict project workflow
 
-The strict workflow is intentionally not global. Initialize it in a repository that needs formal planning, approval, implementation, testing, and independent review gates:
+The global workflow is adaptive. Initialize the strict template in a repository that needs the formal lifecycle for every implementation, plus explicit specialist handoffs and independent review gates:
 
 ```powershell
 ./scripts/init-workflow.ps1 -Target C:\path\to\project

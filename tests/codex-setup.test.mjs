@@ -89,6 +89,24 @@ test("dry run writes nothing", () => {
   assert.match(result.stdout, /WOULD/);
 });
 
+test("unmanaged global guidance and rules are preserved as conflicts", () => {
+  const state = environment();
+  const rulesDirectory = join(state.codexHome, "rules");
+  mkdirSync(rulesDirectory, { recursive: true });
+  const guidance = join(state.codexHome, "AGENTS.md");
+  const rules = join(rulesDirectory, "default.rules");
+  writeFileSync(guidance, "");
+  writeFileSync(rules, "local rules\n");
+
+  const result = run("install", state);
+
+  assert.equal(result.status, 2);
+  assert.equal(readFileSync(guidance, "utf8"), "");
+  assert.equal(readFileSync(rules, "utf8"), "local rules\n");
+  assert.match(result.stdout, /CONFLICT .*AGENTS\.md/);
+  assert.match(result.stdout, /CONFLICT .*default\.rules/);
+});
+
 test("doctor rejects invalid installed TOML", () => {
   const state = environment();
   assert.equal(run("install", state).status, 0);
@@ -201,4 +219,17 @@ test("source validation confirms ten skills and metadata", () => {
   const result = spawnSync(process.execPath, [SCRIPT, "doctor", "--source-only"], { cwd: REPO_ROOT, encoding: "utf8" });
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
   assert.match(result.stdout, /Doctor found no problems/);
+});
+
+test("global guidance defines the adaptive approval workflow", () => {
+  const guidance = readFileSync(join(REPO_ROOT, "AGENTS.md"), "utf8");
+
+  assert.match(guidance, /DISCOVERY -> SPECIFICATION_AND_PLAN -> AWAITING_APPROVAL -> IMPLEMENTING -> VERIFYING -> REVIEWING -> COMPLETE/);
+  assert.match(guidance, /Only explicit approval of that exact version authorizes implementation/);
+  assert.match(guidance, /Material changes invalidate approval/);
+  assert.match(guidance, /Straightforward implementation/);
+  assert.match(guidance, /security, schema, dependency, compatibility, migration, or public-interface decision/);
+  assert.match(guidance, /Verification and review remain required/);
+  assert.match(guidance, /\$implement-plan/);
+  assert.match(guidance, /\$code-review/);
 });
