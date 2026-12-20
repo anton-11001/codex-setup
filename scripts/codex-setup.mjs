@@ -340,7 +340,7 @@ function validateSource() {
   }
 
   const skillFiles = listFiles(join(REPO_ROOT, "skills")).filter((path) => path.endsWith(`${sep}SKILL.md`));
-  if (skillFiles.length !== 10) errors.push(`expected 10 skills, found ${skillFiles.length}`);
+  if (skillFiles.length !== 11) errors.push(`expected 11 skills, found ${skillFiles.length}`);
   for (const path of skillFiles) {
     try {
       const skillText = readFileSync(path, "utf8");
@@ -364,7 +364,7 @@ function validateSource() {
         if (!/^interface:\s*$/m.test(metadata) || !/^\s+display_name:\s+".+"\s*$/m.test(metadata) || !/^\s+short_description:\s+".{25,64}"\s*$/m.test(metadata)) {
           errors.push(`${metadataPath}: invalid interface metadata`);
         }
-        const explicitOnly = ["write-spec", "task-breakdown", "implement-plan", "handoff"].includes(fields.name);
+        const explicitOnly = ["checklist-plan", "write-spec", "task-breakdown", "implement-plan", "handoff"].includes(fields.name);
         const policyFalse = /^\s+allow_implicit_invocation:\s+false\s*$/m.test(metadata);
         if (explicitOnly !== policyFalse) errors.push(`${metadataPath}: invocation policy does not match ${fields.name}`);
       }

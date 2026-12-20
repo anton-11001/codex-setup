@@ -37,8 +37,9 @@ test("clean install, schema v2 manifest, and idempotency", () => {
   const config = join(state.codexHome, "config.toml");
   const agent = join(state.codexHome, "agents", "architect.toml");
   const skill = join(state.home, ".agents", "skills", "code-review", "SKILL.md");
+  const checklistPlan = join(state.home, ".agents", "skills", "checklist-plan", "SKILL.md");
   const manifestPath = join(state.codexHome, ".codex-setup-manifest.json");
-  for (const path of [config, agent, skill, manifestPath]) assert.equal(existsSync(path), true, path);
+  for (const path of [config, agent, skill, checklistPlan, manifestPath]) assert.equal(existsSync(path), true, path);
   assert.match(readFileSync(config, "utf8"), /approval_policy = "on-request"/);
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
   assert.equal(manifest.schema_version, 2);
@@ -215,7 +216,7 @@ test("strict workflow initializes atomically and rejects conflicts", () => {
   assert.equal(existsSync(join(conflictTarget, ".codex")), false);
 });
 
-test("source validation confirms ten skills and metadata", () => {
+test("source validation confirms eleven skills and metadata", () => {
   const result = spawnSync(process.execPath, [SCRIPT, "doctor", "--source-only"], { cwd: REPO_ROOT, encoding: "utf8" });
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
   assert.match(result.stdout, /Doctor found no problems/);
@@ -232,4 +233,18 @@ test("global guidance defines the adaptive approval workflow", () => {
   assert.match(guidance, /Verification and review remain required/);
   assert.match(guidance, /\$implement-plan/);
   assert.match(guidance, /\$code-review/);
+});
+
+test("checklist plan is an explicit-only global workflow", () => {
+  const guidance = readFileSync(join(REPO_ROOT, "AGENTS.md"), "utf8");
+  const skill = readFileSync(join(REPO_ROOT, "skills", "checklist-plan", "SKILL.md"), "utf8");
+  const metadata = readFileSync(join(REPO_ROOT, "skills", "checklist-plan", "agents", "openai.yaml"), "utf8");
+
+  assert.match(guidance, /make a checklist plan/);
+  assert.match(guidance, /\$checklist-plan/);
+  assert.match(guidance, /Never invoke it automatically/);
+  assert.match(skill, /- \[ \] C1/);
+  assert.match(skill, /- \[x\] C\d+/);
+  assert.match(skill, /explicit approval of that exact plan version/);
+  assert.match(metadata, /allow_implicit_invocation:\s+false/);
 });

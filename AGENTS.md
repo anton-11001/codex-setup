@@ -12,6 +12,8 @@
 
 Classify a request before editing. Read-only questions, status reports, explanations, and diagnosis do not start an implementation workflow or authorize writes.
 
+Use `$checklist-plan` only when the user explicitly invokes it or requests "make a checklist plan" for a task. Quoting or discussing that phrase is not invocation. Never invoke it automatically from an ordinary request to discuss, plan, or implement work. An explicit checklist-plan request overrides the straightforward implementation path and remains read-only until the resulting plan receives separate explicit approval.
+
 Substantial, ambiguous, or risky implementation follows:
 
 `DISCOVERY -> SPECIFICATION_AND_PLAN -> AWAITING_APPROVAL -> IMPLEMENTING -> VERIFYING -> REVIEWING -> COMPLETE`

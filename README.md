@@ -1,6 +1,6 @@
 # codex-setup
 
-A curated, version-controlled Codex configuration for Windows, macOS, and Linux. It installs conservative global guidance, bounded specialist agents, safety rules, and ten engineering workflows without replacing the rest of `~/.codex` or committing machine-local state.
+A curated, version-controlled Codex configuration for Windows, macOS, and Linux. It installs conservative global guidance, bounded specialist agents, safety rules, and eleven engineering workflows without replacing the rest of `~/.codex` or committing machine-local state.
 
 This is a source repository, not a directory to symlink wholesale over `~/.codex`. Managed files are copied, hash-tracked, conflict-safe, and removable.
 
@@ -37,6 +37,7 @@ Installed global assets map to native Codex locations:
 | Skill | Purpose | Invocation |
 | --- | --- | --- |
 | `codebase-design` | Module boundaries, interfaces, and seams | Automatic or explicit |
+| `checklist-plan` | Conversational checklist followed by an approval-gated plan | Explicit only |
 | `write-spec` | Decision-complete local specifications | Explicit only |
 | `task-breakdown` | Dependency-aware vertical tasks | Explicit only |
 | `implement-plan` | Implement an approved baseline | Explicit only |
@@ -48,6 +49,14 @@ Installed global assets map to native Codex locations:
 | `handoff` | Redacted continuation documents | Explicit only |
 
 Skills define repeatable workflows. The global `architect`, `debugger`, and `reviewer` agents provide isolated specialist context when delegation is useful. Ordinary implementation and exploration can use Codex's built-in agents.
+
+Invoke the checklist workflow only when wanted:
+
+```text
+Make a checklist plan for this idea: ...
+```
+
+or explicitly with `$checklist-plan`. It keeps material decisions as stable `OPEN` or `AGREED` checkbox items. Once every item is agreed, it produces the detailed versioned plan automatically and waits for separate implementation approval. It is explicit-only and is not selected for ordinary planning or implementation requests.
 
 ## Adaptive global workflow
 
