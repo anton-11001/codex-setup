@@ -1,0 +1,4 @@
+interface:
+  display_name: "Brand Guidelines"
+  short_description: "Workflow for Brand Guidelines tasks"
+  default_prompt: "Use $brand-guidelines for this request and follow its safety and prerequisite checks."

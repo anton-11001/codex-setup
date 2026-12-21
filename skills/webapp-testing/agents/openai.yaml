@@ -1,0 +1,4 @@
+interface:
+  display_name: "Webapp Testing"
+  short_description: "Workflow for Webapp Testing tasks"
+  default_prompt: "Use $webapp-testing for this request and follow its safety and prerequisite checks."

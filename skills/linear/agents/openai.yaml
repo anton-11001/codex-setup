@@ -1,0 +1,11 @@
+interface:
+  display_name: "Linear"
+  short_description: "Workflow for Linear tasks"
+  default_prompt: "Use $linear for this request and follow its safety and prerequisite checks."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "linear"
+      description: "Linear issue and project management"
+      transport: "streamable_http"
+      url: "https://mcp.linear.app/mcp"

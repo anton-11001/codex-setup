@@ -24,6 +24,22 @@
       "license": "MIT",
       "license_file": "third_party/licenses/awesome-codex-subagents-MIT.txt",
       "usage": "Adapted bounded specialist roles and explicit output contracts"
+    },
+    {
+      "name": "ComposioHQ/awesome-claude-skills",
+      "repository": "https://github.com/ComposioHQ/awesome-claude-skills",
+      "revision": "be2a406907dbc61b73e6827ded415c96139d13a2",
+      "license": "Mixed per-skill licensing",
+      "license_file": "skills/brand-guidelines/LICENSE.txt",
+      "usage": "Selected utility skill instructions, references, assets, and scripts adapted for Codex"
+    },
+    {
+      "name": "openai/skills",
+      "repository": "https://github.com/openai/skills",
+      "revision": "49f948faa9258a0c61caceaf225e179651397431",
+      "license": "Apache-2.0",
+      "license_file": "skills/gh-address-comments/LICENSE.txt",
+      "usage": "Selected GitHub, Linear, and Notion workflows adapted for this global pack"
     }
   ]
 }

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Changelog Generator"
+  short_description: "Workflow for Changelog Generator tasks"
+  default_prompt: "Use $changelog-generator for this request and follow its safety and prerequisite checks."

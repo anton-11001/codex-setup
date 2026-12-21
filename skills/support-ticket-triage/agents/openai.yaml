@@ -1,0 +1,4 @@
+interface:
+  display_name: "Support Ticket Triage"
+  short_description: "Workflow for Support Ticket Triage tasks"
+  default_prompt: "Use $support-ticket-triage for this request and follow its safety and prerequisite checks."

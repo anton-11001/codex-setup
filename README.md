@@ -1,6 +1,6 @@
 # codex-setup
 
-A curated, version-controlled Codex configuration for Windows, macOS, and Linux. It installs conservative global guidance, bounded specialist agents, safety rules, and eleven engineering workflows without replacing the rest of `~/.codex` or committing machine-local state.
+A curated, version-controlled Codex configuration for Windows, macOS, and Linux. It installs conservative global guidance, bounded specialist agents, safety rules, eleven engineering workflows, and thirty-five reviewed utility skills without replacing the rest of `~/.codex` or committing machine-local state.
 
 This is a source repository, not a directory to symlink wholesale over `~/.codex`. Managed files are copied, hash-tracked, conflict-safe, and removable.
 
@@ -12,7 +12,7 @@ codex-setup/
 |-- config.shared.toml
 |-- agents/                    # architect, debugger, reviewer
 |-- rules/default.rules
-|-- skills/                    # ten curated engineering workflows
+|-- skills/                    # 46 curated engineering and utility skills
 |-- templates/strict-workflow/ # optional project lifecycle
 |-- scripts/                   # install, update, doctor, uninstall, init
 |-- tests/
@@ -32,7 +32,7 @@ Installed global assets map to native Codex locations:
 
 `CODEX_HOME` defaults to `~/.codex`.
 
-## Engineering skills
+## Curated skills
 
 | Skill | Purpose | Invocation |
 | --- | --- | --- |
@@ -47,6 +47,10 @@ Installed global assets map to native Codex locations:
 | `research` | Primary-source technical research | Automatic or explicit |
 | `write-pr` | Evidence-rich PR descriptions | Automatic or explicit |
 | `handoff` | Redacted continuation documents | Explicit only |
+
+The original eleven engineering workflows remain the approval and implementation backbone. Thirty-five additional skills cover writing, research, GitHub workflows, meetings, visual assets, documents, MCP development, and other focused utilities. The collection intentionally excludes the bulk Composio/Rube automation catalog, Codex's bundled `skill-creator` and `skill-installer` duplicates, and placeholder skills.
+
+Skills that require an external CLI or MCP server declare or document that prerequisite. They stop with setup guidance when it is unavailable; installation does not add packages, credentials, or MCP servers automatically.
 
 Skills define repeatable workflows. The global `architect`, `debugger`, and `reviewer` agents provide isolated specialist context when delegation is useful. Ordinary implementation and exploration can use Codex's built-in agents.
 

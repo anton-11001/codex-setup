@@ -303,8 +303,8 @@ function mergeConfig(configPath, previousConfig, options) {
   };
 }
 
-function validateFrontmatter(path) {
-  const text = readFileSync(path, "utf8");
+export function validateFrontmatter(path) {
+  const text = readFileSync(path, "utf8").replaceAll("\r\n", "\n");
   if (!text.startsWith("---\n")) throw new Error(`${path}: missing YAML front matter`);
   const end = text.indexOf("\n---\n", 4);
   if (end < 0) throw new Error(`${path}: unclosed YAML front matter`);
@@ -315,6 +315,12 @@ function validateFrontmatter(path) {
     if (match) fields[match[1]] = match[2].replace(/^['"]|['"]$/g, "");
   }
   return fields;
+}
+
+export function discoverSkillFiles(skillsRoot) {
+  const all = listFiles(skillsRoot).filter((path) => path.endsWith(`${sep}SKILL.md`));
+  const direct = all.filter((path) => dirname(dirname(path)) === skillsRoot);
+  return { direct, nested: all.filter((path) => !direct.includes(path)) };
 }
 
 function validateSource() {
@@ -339,8 +345,12 @@ function validateSource() {
     }
   }
 
-  const skillFiles = listFiles(join(REPO_ROOT, "skills")).filter((path) => path.endsWith(`${sep}SKILL.md`));
-  if (skillFiles.length !== 11) errors.push(`expected 11 skills, found ${skillFiles.length}`);
+  const skillsRoot = join(REPO_ROOT, "skills");
+  const { direct: skillFiles, nested: nestedSkillFiles } = discoverSkillFiles(skillsRoot);
+  for (const path of nestedSkillFiles) {
+    errors.push(`${path}: nested skill collections are not supported`);
+  }
+  const skillNames = new Set();
   for (const path of skillFiles) {
     try {
       const skillText = readFileSync(path, "utf8");
@@ -348,6 +358,8 @@ function validateSource() {
       const folder = normalizePath(dirname(path)).split("/").at(-1);
       if (fields.name !== folder) errors.push(`${path}: name must match folder ${folder}`);
       if (!/^[a-z0-9-]{1,64}$/.test(fields.name ?? "")) errors.push(`${path}: invalid skill name`);
+      if (skillNames.has(fields.name)) errors.push(`${path}: duplicate skill name ${fields.name}`);
+      skillNames.add(fields.name);
       if (!fields.description) errors.push(`${path}: description is required`);
       for (const field of ["source_repo", "source_revision", "license"]) {
         if (!new RegExp(`^\\s+${field}:\\s+\\S+`, "m").test(skillText)) errors.push(`${path}: missing provenance field ${field}`);
@@ -364,7 +376,7 @@ function validateSource() {
         if (!/^interface:\s*$/m.test(metadata) || !/^\s+display_name:\s+".+"\s*$/m.test(metadata) || !/^\s+short_description:\s+".{25,64}"\s*$/m.test(metadata)) {
           errors.push(`${metadataPath}: invalid interface metadata`);
         }
-        const explicitOnly = ["checklist-plan", "write-spec", "task-breakdown", "implement-plan", "handoff"].includes(fields.name);
+        const explicitOnly = ["checklist-plan", "create-plan", "write-spec", "task-breakdown", "implement-plan", "handoff"].includes(fields.name);
         const policyFalse = /^\s+allow_implicit_invocation:\s+false\s*$/m.test(metadata);
         if (explicitOnly !== policyFalse) errors.push(`${metadataPath}: invocation policy does not match ${fields.name}`);
       }
@@ -760,4 +772,4 @@ function main() {
   return options.command ? 1 : 0;
 }
 
-process.exitCode = main();
+if (resolve(process.argv[1] ?? "") === fileURLToPath(import.meta.url)) process.exitCode = main();

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gh Fix Ci"
+  short_description: "Workflow for Gh Fix Ci tasks"
+  default_prompt: "Use $gh-fix-ci for this request and follow its safety and prerequisite checks."

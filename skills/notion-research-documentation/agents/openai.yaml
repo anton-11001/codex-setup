@@ -1,0 +1,11 @@
+interface:
+  display_name: "Notion Research Documentation"
+  short_description: "Workflow for Notion Research Documentation tasks"
+  default_prompt: "Use $notion-research-documentation for this request and follow its safety and prerequisite checks."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "notion"
+      description: "Notion workspace search and editing"
+      transport: "streamable_http"
+      url: "https://mcp.notion.com/mcp"

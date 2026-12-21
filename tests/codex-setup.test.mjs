@@ -6,10 +6,23 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import test, { after } from "node:test";
 import { fileURLToPath } from "node:url";
+import { discoverSkillFiles, validateFrontmatter } from "../scripts/codex-setup.mjs";
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SCRIPT = join(REPO_ROOT, "scripts", "codex-setup.mjs");
 const temporaryRoots = [];
+const EXPECTED_SKILLS = [
+  "agent-deep-links", "brand-guidelines", "canvas-design", "changelog-generator", "checklist-plan",
+  "code-review", "codebase-design", "competitive-ads-extractor", "content-research-writer", "create-plan",
+  "diagnosing-bugs", "domain-name-brainstormer", "email-draft-polish", "file-organizer", "gh-address-comments",
+  "gh-fix-ci", "handoff", "helium-mcp", "image-enhancer", "implement-plan", "internal-comms",
+  "invoice-organizer", "langsmith-fetch", "lead-research-assistant", "linear", "mcp-builder",
+  "meeting-insights-analyzer", "meeting-notes-and-actions", "notion-knowledge-capture",
+  "notion-meeting-intelligence", "notion-research-documentation", "notion-spec-to-implementation", "paperjsx",
+  "raffle-winner-picker", "research", "slack-gif-creator", "spreadsheet-formula-helper", "support-ticket-triage",
+  "tailored-resume-generator", "task-breakdown", "tdd", "theme-factory", "webapp-testing", "write-pr",
+  "write-spec", "youtube-downloader",
+].sort();
 
 after(() => {
   for (const root of temporaryRoots) rmSync(root, { recursive: true, force: true });
@@ -216,10 +229,43 @@ test("strict workflow initializes atomically and rejects conflicts", () => {
   assert.equal(existsSync(join(conflictTarget, ".codex")), false);
 });
 
-test("source validation confirms eleven skills and metadata", () => {
+test("source validation confirms the curated skill inventory and metadata", () => {
+  const actualSkills = readdirSync(join(REPO_ROOT, "skills"), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && existsSync(join(REPO_ROOT, "skills", entry.name, "SKILL.md")))
+    .map((entry) => entry.name)
+    .sort();
+  assert.deepEqual(actualSkills, EXPECTED_SKILLS);
+
   const result = spawnSync(process.execPath, [SCRIPT, "doctor", "--source-only"], { cwd: REPO_ROOT, encoding: "utf8" });
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
   assert.match(result.stdout, /Doctor found no problems/);
+});
+
+test("front matter validation accepts Windows CRLF files", () => {
+  const state = environment();
+  const skill = join(state.root, "crlf-skill", "SKILL.md");
+  mkdirSync(dirname(skill), { recursive: true });
+  writeFileSync(skill, "---\r\nname: crlf-skill\r\ndescription: Cross-platform front matter\r\n---\r\n", "utf8");
+
+  assert.deepEqual(validateFrontmatter(skill), {
+    name: "crlf-skill",
+    description: "Cross-platform front matter",
+  });
+});
+
+test("skill discovery separates direct skills from nested collections", () => {
+  const state = environment();
+  const skillsRoot = join(state.root, "skills");
+  const direct = join(skillsRoot, "direct", "SKILL.md");
+  const nested = join(skillsRoot, "collection", "nested", "SKILL.md");
+  mkdirSync(dirname(direct), { recursive: true });
+  mkdirSync(dirname(nested), { recursive: true });
+  writeFileSync(direct, "", "utf8");
+  writeFileSync(nested, "", "utf8");
+
+  const discovered = discoverSkillFiles(skillsRoot);
+  assert.deepEqual(discovered.direct, [direct]);
+  assert.deepEqual(discovered.nested, [nested]);
 });
 
 test("global guidance defines the adaptive approval workflow", () => {

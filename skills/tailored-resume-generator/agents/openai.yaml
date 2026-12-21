@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tailored Resume Generator"
+  short_description: "Workflow for Tailored Resume Generator tasks"
+  default_prompt: "Use $tailored-resume-generator for this request and follow its safety and prerequisite checks."

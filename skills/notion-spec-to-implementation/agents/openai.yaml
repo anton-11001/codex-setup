@@ -1,0 +1,11 @@
+interface:
+  display_name: "Notion Spec To Implementation"
+  short_description: "Workflow for Notion Spec To Implementation tasks"
+  default_prompt: "Use $notion-spec-to-implementation for this request and follow its safety and prerequisite checks."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "notion"
+      description: "Notion workspace search and editing"
+      transport: "streamable_http"
+      url: "https://mcp.notion.com/mcp"

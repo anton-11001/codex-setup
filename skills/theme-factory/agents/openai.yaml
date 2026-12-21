@@ -1,0 +1,4 @@
+interface:
+  display_name: "Theme Factory"
+  short_description: "Workflow for Theme Factory tasks"
+  default_prompt: "Use $theme-factory for this request and follow its safety and prerequisite checks."
