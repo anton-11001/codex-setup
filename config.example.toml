@@ -1,0 +1,19 @@
+# Copy only the settings you need into ~/.codex/config.toml.
+# This file contains no credentials and is never installed automatically.
+
+[agents]
+max_concurrent_threads_per_session = 4
+
+# Official OpenAI developer documentation MCP server.
+[mcp_servers.openaiDeveloperDocs]
+url = "https://developers.openai.com/mcp"
+
+# Configure GitHub only with an MCP server you trust and have authenticated.
+# [mcp_servers.github]
+# command = "<your-github-mcp-command>"
+# args = ["<arguments>"]
+
+# Configure browser tooling only when the project needs browser automation.
+# [mcp_servers.browser]
+# command = "<your-browser-mcp-command>"
+# args = ["<arguments>"]

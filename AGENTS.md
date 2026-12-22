@@ -23,10 +23,9 @@
 4. If the increment requires unresolved architectural decisions, use `system-design`; otherwise skip it.
 5. Use `write-implementation-plan` to translate the agreed checklist and technical decisions into an agent-facing plan.
 6. Obtain user approval of the detailed implementation plan before editing product code.
-7. Delegate implementation to the `implementation` sub-agent, or a narrower specialist when clearly applicable.
-8. Delegate independent code review to the `reviewer` sub-agent.
-9. Resolve in-scope review findings and repeat verification and review when necessary.
-10. Present the changes for human review and finalize only after user approval.
+7. Use `implement` to execute the approved plan through one implementation sub-agent and independent review.
+8. Resolve in-scope review findings and repeat verification and review when necessary.
+9. Present the changes for human review and finalize only after user approval.
 
 # Planning
 
@@ -48,7 +47,12 @@
 # Delegation
 
 - The main agent owns communication, decisions, and workflow coordination.
-- The `implementation` sub-agent executes approved tasks when no narrower specialist is required.
+- Route Expo or React Native work to `expo-react-native-expert`.
+- Route web UI work to `frontend-developer`.
+- Route backend or persistence work to `backend-developer`.
+- Route type-system-only work to `typescript-pro`.
+- Route cross-layer, mixed, or general work to `implementation`.
+- Delegate one coherent increment to one writing agent; do not split it across parallel implementers.
 - The `reviewer` sub-agent independently evaluates implementation changes and does not edit them.
 - Provide sub-agents with relevant requirements, constraints, and project documentation.
 

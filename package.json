@@ -1,0 +1,9 @@
+{
+  "name": "codex-setup",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "doctor": "node doctor.mjs"
+  }
+}

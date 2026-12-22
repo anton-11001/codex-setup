@@ -39,4 +39,4 @@ Keep prose compact, but make the plan decision-complete. Do not include speculat
 
 In chat, show only the plan path and version, a short summary, and any assumptions the user must notice. Ask the user to approve that exact plan version before implementation. Mark it approved only after explicit approval; material changes return it to awaiting approval and require a new version.
 
-Approval authorizes only the implementation described in the plan. After approval, delegate execution to the `implementation` sub-agent, or a clearly applicable specialist, and then independent review to the `reviewer` sub-agent.
+Approval authorizes only the implementation described in the plan. After marking that exact version `Status: Approved`, invoke `implement` to select one implementation agent, verify the result, and coordinate independent review.
