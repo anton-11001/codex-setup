@@ -1,4 +1,0 @@
-interface:
-  display_name: "Mcp Builder"
-  short_description: "Workflow for Mcp Builder tasks"
-  default_prompt: "Use $mcp-builder for this request and follow its safety and prerequisite checks."

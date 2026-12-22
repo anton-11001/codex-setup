@@ -1,4 +1,0 @@
-interface:
-  display_name: "Domain Name Brainstormer"
-  short_description: "Workflow for Domain Name Brainstormer tasks"
-  default_prompt: "Use $domain-name-brainstormer for this request and follow its safety and prerequisite checks."

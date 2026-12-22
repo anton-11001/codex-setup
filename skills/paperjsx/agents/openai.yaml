@@ -1,4 +1,0 @@
-interface:
-  display_name: "Paperjsx"
-  short_description: "Workflow for Paperjsx tasks"
-  default_prompt: "Use $paperjsx for this request and follow its safety and prerequisite checks."

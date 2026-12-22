@@ -1,6 +1,0 @@
-interface:
-  display_name: "Create Plan"
-  short_description: "Workflow for Create Plan tasks"
-  default_prompt: "Use $create-plan for this request and follow its safety and prerequisite checks."
-policy:
-  allow_implicit_invocation: false

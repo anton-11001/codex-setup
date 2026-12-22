@@ -1,5 +1,0 @@
-interface:
-  display_name: "Task Breakdown"
-  short_description: "Break work into dependency-aware tasks"
-policy:
-  allow_implicit_invocation: false

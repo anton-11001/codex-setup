@@ -1,6 +1,0 @@
-interface:
-  display_name: "Checklist Plan"
-  short_description: "Agree a checklist before implementation planning"
-  default_prompt: "Use $checklist-plan to turn this idea into an agreed checklist and approval-gated implementation plan."
-policy:
-  allow_implicit_invocation: false

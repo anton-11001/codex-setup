@@ -1,4 +1,0 @@
-interface:
-  display_name: "Meeting Notes And Actions"
-  short_description: "Workflow for Meeting Notes And Actions tasks"
-  default_prompt: "Use $meeting-notes-and-actions for this request and follow its safety and prerequisite checks."

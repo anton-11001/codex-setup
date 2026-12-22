@@ -1,4 +1,0 @@
-interface:
-  display_name: "Youtube Downloader"
-  short_description: "Workflow for Youtube Downloader tasks"
-  default_prompt: "Use $youtube-downloader for this request and follow its safety and prerequisite checks."

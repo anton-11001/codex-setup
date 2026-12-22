@@ -1,4 +1,0 @@
-interface:
-  display_name: "Email Draft Polish"
-  short_description: "Workflow for Email Draft Polish tasks"
-  default_prompt: "Use $email-draft-polish for this request and follow its safety and prerequisite checks."

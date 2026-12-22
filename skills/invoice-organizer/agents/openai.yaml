@@ -1,4 +1,0 @@
-interface:
-  display_name: "Invoice Organizer"
-  short_description: "Workflow for Invoice Organizer tasks"
-  default_prompt: "Use $invoice-organizer for this request and follow its safety and prerequisite checks."

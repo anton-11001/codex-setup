@@ -1,4 +1,0 @@
-interface:
-  display_name: "Gh Address Comments"
-  short_description: "Workflow for Gh Address Comments tasks"
-  default_prompt: "Use $gh-address-comments for this request and follow its safety and prerequisite checks."

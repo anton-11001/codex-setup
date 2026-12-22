@@ -1,4 +1,0 @@
-interface:
-  display_name: "Competitive Ads Extractor"
-  short_description: "Workflow for Competitive Ads Extractor tasks"
-  default_prompt: "Use $competitive-ads-extractor for this request and follow its safety and prerequisite checks."

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Spreadsheet Formula Helper"
-  short_description: "Workflow for Spreadsheet Formula Helper tasks"
-  default_prompt: "Use $spreadsheet-formula-helper for this request and follow its safety and prerequisite checks."
