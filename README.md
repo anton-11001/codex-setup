@@ -26,15 +26,17 @@ For example, for Expo:
 
 ## **3. Create skills**
 
-| Skill          | Responsibility                                                                             |
-| -------------- | ------------------------------------------------------------------------------------------ |
-| Brainstorming  | Discuss the idea and clarify important requirements.                                       |
-| System design  | Discuss crucial technical decisions one by one and maintain a decision checklist.          |
-| Planning       | Produce a concise, actionable implementation checklist instead of lengthy documents.       |
-| Implementation | Implement approved tasks with minimal necessary changes.                                   |
-| Code review    | Identify bugs, unnecessary complexity, architectural violations, and missing requirements. |
+| Skill                     | Responsibility                                                                             |
+| ------------------------- | ------------------------------------------------------------------------------------------ |
+| Brainstorming             | Optionally explore possibilities when no concrete idea has been chosen.                     |
+| Evaluate idea             | Stress-test a chosen idea and establish a reliable foundation.                             |
+| Create plan               | Agree on a tiny, human-readable checklist for the current increment.                        |
+| System design             | Resolve crucial technical decisions only when architecture is materially affected.         |
+| Write implementation plan | Translate approved decisions into a detailed, agent-facing implementation document.        |
+| Implementation            | Implement the approved detailed plan with minimal necessary changes.                        |
+| Code review               | Identify bugs, unnecessary complexity, architectural violations, and missing requirements. |
 
-The system design skill should produce something like:
+For a new application, the system design skill might produce something like:
 
 **Technical decisions**
 
@@ -48,21 +50,28 @@ The system design skill should produce something like:
 
 &#x20;Hosting: undecided
 
-Discuss unresolved decisions individually. No essays.
+Discuss unresolved decisions individually. No essays. For an existing system, omit decisions the current increment does not affect.
 
 ## **4. Configure agents**
 
 | Agent                    | Responsibility                                      |
 | ------------------------ | --------------------------------------------------- |
 | Main agent               | Communicates with you and coordinates the workflow. |
-| Implementation sub-agent | Executes approved implementation tasks.             |
-| Review sub-agent         | Independently reviews code changes.                 |
+| `implementation`         | Executes approved tasks when no specialist is needed. |
+| `reviewer`               | Independently reviews code changes without editing.   |
 
-Initially, let the main agent handle brainstorming, system design, and planning using the corresponding skills.
+Let the main agent coordinate optional brainstorming, idea evaluation, scope planning, conditional system design, and detailed planning. Delegate implementation and review.
 
 ## **5. Define the development workflow**
 
 Do not plan the entire application in exhaustive detail upfront. Work in small, independently reviewable increments.
+
+`brainstorming` (optional for an unclear idea) -> `evaluate-idea` -> `create-plan` -> architecture affected?
+
+- No: `write-implementation-plan`.
+- Yes: `system-design` -> `write-implementation-plan`.
+
+Then obtain approval, delegate implementation, and perform independent review.
 
 ## **6. Store project knowledge**
 
@@ -70,8 +79,10 @@ Maintain a few concise documents:
 
 - `PRODUCT.md` — what you're building.
 - `ARCHITECTURE.md` — approved technical decisions.
-- `PLAN.md` — current implementation checklist.
+- `PLAN.md` — current human-facing checklist and pointer to the approved detailed plan.
 - `PROGRESS.md` — completed and remaining work.
+
+Store detailed agent-facing plans under the project's established planning directory, or `docs/plans/` when none exists.
 
 These should be the source of truth across AI sessions.
 
@@ -86,16 +97,16 @@ Use hooks for deterministic enforcement of your workflow:
 
 Unlike rules, hooks can enforce restrictions programmatically, where the framework supports them.
 
-## **8. Configure commands**
+## **8. Configure skill entry points**
 
-| Command       | Action                                   |
-| ------------- | ---------------------------------------- |
-| `/brainstorm` | Discuss the product idea.                |
-| `/design`     | Discuss crucial architectural decisions. |
-| `/plan`       | Create an implementation checklist.      |
-| `/implement`  | Execute approved tasks.                  |
-| `/review`     | Initiate independent code review.        |
-| `/develop`    | Coordinate the complete workflow.        |
+| Skill invocation             | Action                                                     |
+| ---------------------------- | ---------------------------------------------------------- |
+| `$brainstorming`             | Explore possibilities before choosing an idea.             |
+| `$evaluate-idea`             | Stress-test the chosen idea.                               |
+| `$create-plan`               | Agree on the short user-facing checklist.                  |
+| `$system-design`             | Resolve architecture only when needed.                     |
+| `$write-implementation-plan` | Write the detailed plan used by the implementation agent. |
+| `$code-review`               | Initiate independent code review.                          |
 
 ## **9. Configure tools and MCP**
 

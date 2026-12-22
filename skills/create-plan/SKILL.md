@@ -1,6 +1,6 @@
 ---
 name: create-plan
-description: Turn an evaluated product or software idea into a tiny, human-readable checklist through a focused conversation. Use when the user asks to plan what will be built; stop before technical design or a detailed agent implementation plan.
+description: Turn an evaluated product or software idea into a tiny, human-readable scope checklist through a focused conversation. Use when the user asks to plan what will be built; route to system design only when architecture is materially affected, then to detailed implementation planning.
 metadata:
   short-description: Agree on a short build checklist
 ---
@@ -9,7 +9,7 @@ metadata:
 
 Agree with the user on exactly what the next development increment will deliver, using as little text as possible.
 
-This is the human-facing plan. Technical design and the detailed agent implementation plan come only after this checklist is approved.
+This is the human-facing scope plan. Technical design, when needed, and the detailed agent implementation plan come afterward.
 
 ## Conversation
 
@@ -23,7 +23,7 @@ This is the human-facing plan. Technical design and the detailed agent implement
 
 Remain read-only. Do not create the detailed plan or begin implementation.
 
-## Approval Checklist
+## Scope Checklist
 
 When no important product decision remains, present only:
 
@@ -44,4 +44,8 @@ Not included: <one short line; omit when unnecessary>
 - Include only the current independently reviewable increment.
 - Put unresolved decisions back into the conversation; never hide them in the checklist.
 
-Ask the user to approve or correct this exact checklist. After approval, invoke `system-design` to discuss the consequential technical decisions. Checklist approval authorizes technical planning only, not implementation.
+Ask the user to confirm or correct this exact checklist. Confirmation authorizes further planning only, not implementation.
+
+Then determine whether the increment requires a consequential technical decision not already settled by the existing project. Use `system-design` when it introduces or changes system boundaries, data ownership or storage strategy, authentication or trust boundaries, public interfaces, major integrations, platform choices, or deployment and reliability architecture.
+
+Skip `system-design` when the work follows established project patterns and only extends local behavior. Invoke `write-implementation-plan` directly in that case.

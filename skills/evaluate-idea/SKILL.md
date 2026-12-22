@@ -1,6 +1,6 @@
 ---
 name: evaluate-idea
-description: Stress-test a new or substantial product or software idea after the user has described it and before implementation planning begins. Use to clarify intent, expose weak assumptions, and establish a reliable foundation for planning.
+description: Stress-test a chosen product or software idea after the user has described it and before scope planning begins. Use to clarify intent, expose weak assumptions, and establish a reliable foundation for planning; use brainstorming first only when no concrete idea has been chosen.
 metadata:
   short-description: Stress-test an idea before planning
 ---

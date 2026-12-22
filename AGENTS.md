@@ -17,18 +17,22 @@
 
 # Development Workflow
 
-1. Use the brainstorming skill to clarify product requirements.
-2. Use the system-design skill to discuss and record crucial technical decisions.
-3. Use the planning skill to create a concise implementation checklist.
-4. Obtain user approval before implementation.
-5. Delegate implementation to the implementation sub-agent.
-6. Delegate independent code review to the reviewer sub-agent.
-7. Resolve review findings and repeat the review when necessary.
-8. Present the changes for human review.
-9. Finalize only after user approval.
+1. Use `brainstorming` only when the user has not chosen a concrete idea.
+2. Use `evaluate-idea` to stress-test the chosen idea and establish a concise idea brief.
+3. Use `create-plan` to agree on a tiny checklist for the current development increment.
+4. If the increment requires unresolved architectural decisions, use `system-design`; otherwise skip it.
+5. Use `write-implementation-plan` to translate the agreed checklist and technical decisions into an agent-facing plan.
+6. Obtain user approval of the detailed implementation plan before editing product code.
+7. Delegate implementation to the `implementation` sub-agent, or a narrower specialist when clearly applicable.
+8. Delegate independent code review to the `reviewer` sub-agent.
+9. Resolve in-scope review findings and repeat verification and review when necessary.
+10. Present the changes for human review and finalize only after user approval.
 
 # Planning
 
+- Keep the user-facing checklist short, outcome-focused, and easy to review at a glance.
+- Put implementation detail in the agent-facing plan, not in the planning conversation.
+- Do not introduce new product scope or architectural decisions in the detailed plan.
 - Plan only the current development increment in detail.
 - Do not create tasks for functionality already provided by the framework.
 - Keep implementation increments small and independently reviewable.
@@ -44,8 +48,8 @@
 # Delegation
 
 - The main agent owns communication, decisions, and workflow coordination.
-- The implementation sub-agent executes approved tasks.
-- The reviewer sub-agent independently evaluates implementation changes.
+- The `implementation` sub-agent executes approved tasks when no narrower specialist is required.
+- The `reviewer` sub-agent independently evaluates implementation changes and does not edit them.
 - Provide sub-agents with relevant requirements, constraints, and project documentation.
 
 # Project Knowledge
