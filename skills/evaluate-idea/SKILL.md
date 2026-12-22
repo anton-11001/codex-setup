@@ -34,4 +34,4 @@ Return a concise **Idea brief** containing:
 - Key assumptions, risks, and mitigations.
 - Remaining uncertainties, if any.
 
-Use the approved idea brief as the input to the planning workflow.
+When the user approves the idea brief and asks to plan, invoke `create-plan` with the brief as its foundation.

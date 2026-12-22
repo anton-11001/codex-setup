@@ -1,80 +1,47 @@
 ---
 name: create-plan
-description: Create a concise plan. Use when a user explicitly asks for a plan related to a coding task.
+description: Turn an evaluated product or software idea into a tiny, human-readable checklist through a focused conversation. Use when the user asks to plan what will be built; stop before technical design or a detailed agent implementation plan.
 metadata:
-  short-description: Create a plan
+  short-description: Agree on a short build checklist
 ---
 
 # Create Plan
 
-## Goal
+Agree with the user on exactly what the next development increment will deliver, using as little text as possible.
 
-Turn a user prompt into a **single, actionable plan** delivered in the final assistant message.
+This is the human-facing plan. Technical design and the detailed agent implementation plan come only after this checklist is approved.
 
-## Minimal workflow
+## Conversation
 
-Throughout the entire workflow, operate in read-only mode. Do not write or update files.
+- Start from the approved `evaluate-idea` brief when one exists. Do not repeat questions it already answered.
+- Inspect relevant project context before asking questions the repository can answer.
+- Discuss only decisions that materially change what will be built, one at a time.
+- Keep each response brief and focused on the current decision. Recommend a default and explain its main trade-off in one or two sentences.
+- Stay at the product-behavior and scope level. Defer architecture, APIs, schemas, file changes, migrations, and task-level implementation details.
+- Challenge scope that is unnecessary for the stated outcome, but do not silently remove requested behavior.
+- Maintain a draft checklist as decisions are confirmed. Show it when useful instead of repeatedly summarizing the conversation.
 
-1. **Scan context quickly**
-   - Read `README.md` and any obvious docs (`docs/`, `CONTRIBUTING.md`, `ARCHITECTURE.md`).
-   - Skim relevant files (the ones most likely touched).
-   - Identify constraints (language, frameworks, CI/test commands, deployment shape).
+Remain read-only. Do not create the detailed plan or begin implementation.
 
-2. **Ask follow-ups only if blocking**
-   - Ask **at most 1–2 questions**.
-   - Only ask if you cannot responsibly plan without the answer; prefer multiple-choice.
-   - If unsure but not blocked, make a reasonable assumption and proceed.
+## Approval Checklist
 
-3. **Create a plan using the template below**
-   - Start with **1 short paragraph** describing the intent and approach.
-   - Clearly call out what is **in scope** and what is **not in scope** in short.
-   - Then provide a **small checklist** of action items (default 6–10 items).
-     - Each checklist item should be a concrete action and, when helpful, mention files/commands.
-     - **Make items atomic and ordered**: discovery → changes → tests → rollout.
-     - **Verb-first**: “Add…”, “Refactor…”, “Verify…”, “Ship…”.
-   - Include at least one item for **tests/validation** and one for **edge cases/risk** when applicable.
-   - If there are unknowns, include a tiny **Open questions** section (max 3).
-
-4. **Do not preface the plan with meta explanations; output only the plan as per template**
-
-## Plan template (follow exactly)
+When no important product decision remains, present only:
 
 ```markdown
-# Plan
+# Proposed increment
 
-<1–3 sentences: what we’re doing, why, and the high-level approach.>
+Goal: <one sentence describing the user-visible outcome>
 
-## Scope
+- [ ] <observable outcome or behavior>
+- [ ] <observable outcome or behavior>
+- [ ] <validation or completion outcome>
 
-- In:
-- Out:
-
-## Action items
-
-[ ] <Step 1>
-[ ] <Step 2>
-[ ] <Step 3>
-[ ] <Step 4>
-[ ] <Step 5>
-[ ] <Step 6>
-
-## Open questions
-
-- <Question 1>
-- <Question 2>
-- <Question 3>
+Not included: <one short line; omit when unnecessary>
 ```
 
-## Checklist item guidance
+- Use three to seven one-line checklist items.
+- Describe results the user can recognize, not internal coding tasks.
+- Include only the current independently reviewable increment.
+- Put unresolved decisions back into the conversation; never hide them in the checklist.
 
-Good checklist items:
-
-- Point to likely files/modules: src/..., app/..., services/...
-- Name concrete validation: “Run npm test”, “Add unit tests for X”
-- Include safe rollout when relevant: feature flag, migration plan, rollback note
-
-Avoid:
-
-- Vague steps (“handle backend”, “do auth”)
-- Too many micro-steps
-- Writing code snippets (keep the plan implementation-agnostic)
+Ask the user to approve or correct this exact checklist. After approval, invoke `system-design` to discuss the consequential technical decisions. Checklist approval authorizes technical planning only, not implementation.
