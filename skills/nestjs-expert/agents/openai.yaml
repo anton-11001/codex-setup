@@ -1,0 +1,14 @@
+interface:
+  display_name: NestJS Expert
+  short_description: Build and review idiomatic, safe NestJS backends
+  default_prompt: Use $nestjs-expert to implement or review this NestJS change and
+    prevent framework antipatterns.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
