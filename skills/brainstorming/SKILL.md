@@ -14,6 +14,18 @@ People often haven't finished working out what they want. Good questions
 help them think it through. When you understand the why, you make the
 hundred decisions they never mention the way they would have made them.
 
+## Project workflow handoff
+
+When AGENTS.md defines ticket and feature workflows, use its approval and
+handoff rules in place of the default document, commit and implementation
+steps below. Keep the interview, exploration and playback guidance.
+
+- For an application idea, explore the whole product and finish with an
+  ordered list of ticket names, goals and dependencies. Stop for backlog review.
+- For a selected ticket or a single feature, focus the interview on that
+  change. Play back a short decision checklist and pass it to the planner
+  after approval. Carry forward decisions already made during discovery.
+
 ## First: What Do You Actually Know?
 
 Before you reply, ask yourself: what do I know about what they want, and
@@ -33,7 +45,7 @@ Before you start implementing, you must, in order:
    human partner pick one (see Lay out the approaches).
 2. Write the design doc, short or full (see Size the Work).
 3. Get their approval of that doc.
-4. Invoke the superpowers:writing-plans skill.
+4. Invoke the writing-plans skill.
 
 If nothing is open when you write your first message and there's one
 sensible way, steps 1 to 3 happen in that message (see Your First
@@ -317,7 +329,7 @@ stays labeled throwaway, and keeping what it produced is a new request
 that comes back through this gate.
 
 After the design doc is approved, the next step is the plan: invoke
-superpowers:writing-plans and no other skill.
+`writing-plans`.
 </HARD-GATE>
 
 ## Red Flags

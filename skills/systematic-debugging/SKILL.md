@@ -179,7 +179,7 @@ You MUST complete each phase before proceeding to the next.
    - Automated test if possible
    - One-off test script if no framework
    - MUST have before fixing
-   - Use the `superpowers:test-driven-development` skill for writing proper failing tests
+   - Confirm the regression test fails for the expected reason before fixing the bug.
 
 2. **Implement Single Fix**
    - Address the root cause identified
@@ -191,7 +191,7 @@ You MUST complete each phase before proceeding to the next.
    - Test passes now?
    - No other tests broken?
    - Issue actually resolved?
-   - Use the `superpowers:verification-before-completion` skill before claiming success
+   - Rerun the reproduction and relevant tests before claiming success.
 
 4. **If Fix Doesn't Work**
    - STOP

@@ -192,12 +192,25 @@ Provide exact commands and expected results for applicable checks.
 
 [List unresolved decisions, or state "None".]
 
+## Planning handoff
+
+Plan one refined ticket or one standalone feature per invocation. For a ticket,
+include its ID in the filename and link the plan from the ticket. Record
+dependencies and assumptions to recheck against the code before execution.
+Return an unrefined application idea to discovery for ticket breakdown.
+
+Include the approved checklist verbatim. Apply `state-machine-thinking` and
+the relevant domain skills selected in AGENTS.md before drafting tasks.
+Map each acceptance criterion to a verification step. Return material open
+decisions to the main agent for user input.
+
 ## Execution Policy
 
 - Save the plan to `docs/plans/YYYY-MM-DD-<feature-name>.md`,
   unless the repository defines another location.
-- Present the plan and its location to the user.
-- Stop after planning unless implementation has already been authorized.
+- Return a short summary and plan path to the main agent for user approval.
+- Ticket approval marks it Ready. Wait for the authorized batch to select it.
+- For a standalone feature, hand the approved plan to one helper using `implement`.
 - During implementation, execute tasks in dependency order.
 - Mark tasks complete only after their verification passes.
 - If new findings invalidate the plan, update it before proceeding.

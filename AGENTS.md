@@ -17,25 +17,40 @@
 
 # Development Workflow
 
-1. Use `brainstorming` only when the user has not chosen a concrete idea.
-2. Use `evaluate-idea` to stress-test the chosen idea and establish a concise idea brief.
-3. Use `create-plan` to agree on a tiny checklist for the current development increment.
-4. If the increment requires unresolved architectural decisions, use `system-design`; otherwise skip it.
-5. Use `write-implementation-plan` to translate the agreed checklist and technical decisions into an agent-facing plan.
-6. Obtain user approval of the detailed implementation plan before editing product code.
-7. Use `implement` to execute the approved plan through one implementation sub-agent and independent review.
-8. Resolve in-scope review findings and repeat verification and review when necessary.
-9. Present the changes for human review and finalize only after user approval.
+Use `brainstorming` for the interview and `state-machine-thinking` throughout both workflows. Choose by scope. An existing project can also need multiple tickets.
+
+## New application or multi-ticket initiative
+
+1. Interview the user about users, core journeys, constraints, shared technical decisions and the first release boundary. Play back the agreed scope.
+2. Propose an ordered backlog of independently verifiable outcomes. Each draft needs only an ID, title, one-sentence goal and dependencies. Stop for user review. Save agreed tickets in the project tracker when authorized, otherwise in `docs/backlog.md`. End discovery here.
+3. Refine one ticket at a time with the user. Reuse shared decisions, inspect relevant code and clarify edge cases. Agree on a short checklist of behavior, exclusions, technical choices and acceptance criteria. Have the planner write a separate plan for this ticket. Link it from the ticket and mark it Ready only after user approval. Repeat until the selected backlog is prepared.
+4. Start execution only on the user's instruction. Pick the first Ready ticket in the authorized batch whose dependencies are Done. Mark it In Progress and run the review loop below. Mark it Done after checks and independent review pass, then pick the next eligible ticket automatically.
+5. Mark blocked work Blocked with the reason. Continue independent approved tickets when possible. If earlier work invalidates a plan, return it to refinement for approval. When no eligible work remains, summarize completed and outstanding tickets for human review. Report the release complete only when all agreed tickets are Done.
+
+## Single feature or change
+
+1. Inspect existing behavior and interview the user about the desired change. Agree on a short checklist of scope, key choices and observable acceptance criteria.
+2. Hand the checklist to the planner. After user approval of the plan, run the review loop once for this change.
+3. Present the diff, verification results and remaining risks for human review. Wait for final approval.
+
+## Implementation and review loop
+
+Give one writer the current approved plan and checklist. Use `implement` to make and verify the change. Move to In Review and use a separate read-only agent with `code-review` to inspect the complete change against the checklist below.
+
+- Verify each acceptance criterion and flag scope drift.
+- Check valid transitions, invalid inputs, failure recovery and regressions.
+- Check applicable security, data integrity, accessibility and framework conventions.
+- Match test evidence to the criteria and identify missing coverage or skipped checks.
+
+Return confirmed findings to the writer, resume In Progress, rerun verification and repeat independent review. Require passing checks and resolution of blocking findings before completion. Report any outstanding risks.
 
 # Planning
 
-- Keep the user-facing checklist short, outcome-focused, and easy to review at a glance.
-- Put implementation detail in the agent-facing plan, not in the planning conversation.
-- Do not introduce new product scope or architectural decisions in the detailed plan.
-- Plan only the current development increment in detail.
-- Do not create tasks for functionality already provided by the framework.
-- Keep implementation increments small and independently reviewable.
-- Define clear completion criteria.
+- Always apply `state-machine-thinking` to identify valid transitions, failure paths and recovery. Keep simple behavior simple.
+- Consult relevant skills before drafting the plan. Combine guidance across affected layers.
+- For Expo screens use `react-native-best-practices` and `expo-native-ui`.
+- For NestJS use `backend-expert` and `nestjs-expert`. For React web UI use `frontend-design` and `vercel-react-best-practices`. Include `web-design-guidelines` checks in UI review.
+- Use `writing-plans` to record ordered changes, affected files, tests and verification commands. Show the user a brief summary and link to the full plan. Return significant new choices to the user.
 
 # Implementation
 
@@ -46,15 +61,9 @@
 
 # Delegation
 
-- The main agent owns communication, decisions, and workflow coordination.
-- Route Expo or React Native work to `expo-react-native-expert`.
-- Route web UI work to `frontend-developer`.
-- Route backend or persistence work to `backend-developer`.
-- Route type-system-only work to `typescript-pro`.
-- Route cross-layer, mixed, or general work to `implementation`.
-- Delegate one coherent increment to one writing agent; do not split it across parallel implementers.
-- The `reviewer` sub-agent independently evaluates implementation changes and does not edit them.
-- Provide sub-agents with relevant requirements, constraints, and project documentation.
+- The main agent owns the interview, decisions and handoffs. Give the planning helper the approved checklist and relevant skill names.
+- Assign the approved increment to one writing helper. Give a separate read-only reviewer the checklist, plan, complete changes and verification evidence.
+- Carry relevant skills through each handoff. Ask the reviewer to check acceptance criteria, invalid transitions, failure recovery and test coverage. Return confirmed findings to the writer. If human review requests changes, repeat verification and independent review before seeking final approval.
 
 # Project Knowledge
 
