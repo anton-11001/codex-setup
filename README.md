@@ -31,3 +31,5 @@ Tailwind CSS design system patterns and component architecture.
 A comprehensive skill that teaches AI agents the latest React patterns including proper hook usage, component composition, performance optimization with React.memo and useMemo, server components, and modern state management. Follows the official React documentation and community best practices.
 
 Expo App Design - Build native-feeling Expo screens — Apple HIG styling, semantic colors, and native UI patterns.
+
+Remove signs of AI-generated writing from text. Use when editing or reviewing text to make it sound more natural and human-written. Based on Wikipedia's comprehensive "Signs of AI writing" guide. Detects and fixes patterns including: inflated symbolism, promotional language, supe.
