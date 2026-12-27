@@ -27,3 +27,7 @@ Web Design Guidelines - Comprehensive web design guidelines and standards for bu
 The Systematic Debugging skill implements a rigorous four-phase methodology: Observe, Hypothesize, Test, and Fix. It forces AI agents to perform proper root cause analysis before attempting any code changes, preventing the common pattern of trial-and-error debugging that wastes time and introduces new bugs.
 
 Tailwind CSS design system patterns and component architecture.
+
+A comprehensive skill that teaches AI agents the latest React patterns including proper hook usage, component composition, performance optimization with React.memo and useMemo, server components, and modern state management. Follows the official React documentation and community best practices.
+
+Expo App Design - Build native-feeling Expo screens — Apple HIG styling, semantic colors, and native UI patterns.
